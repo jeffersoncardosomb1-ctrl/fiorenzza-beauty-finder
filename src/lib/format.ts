@@ -57,13 +57,15 @@ const STOP_WORDS = new Set(
 
 /** Termos de busca: sem acentos, preposições ou plural, e com "125 ml" unido. */
 export function searchTerms(query: string): string[] {
-  return normalizeText(query)
-    .replace(/(\d) (ml|l|g|kg|mg|un)\b/g, "$1$2")
-    .split(" ")
-    .filter((word) => word && !STOP_WORDS.has(word))
-    // Corta o plural até o radical comum: batons/batom, loções/loção, pincéis/pincel.
-    .map((word) => (word.length > 4 ? word.replace(/([aeiou]is|[ao]es|ns|es|s)$/, "") : word))
-    .slice(0, 8);
+  return (
+    normalizeText(query)
+      .replace(/(\d) (ml|l|g|kg|mg|un)\b/g, "$1$2")
+      .split(" ")
+      .filter((word) => word && !STOP_WORDS.has(word))
+      // Corta o plural até o radical comum: batons/batom, loções/loção, pincéis/pincel.
+      .map((word) => (word.length > 4 ? word.replace(/([aeiou]is|[ao]es|ns|es|s)$/, "") : word))
+      .slice(0, 8)
+  );
 }
 
 export const STATUS_LABEL: Record<ProductStatus, string> = {
