@@ -8,6 +8,13 @@
       "when": 1798294577925,
       "tag": "0000_catalogo_acesso_inicial_seguro",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798322181452,
+      "tag": "0001_fix_staff_store_settings_read",
+      "breakpoints": true
     }
   ]
 }

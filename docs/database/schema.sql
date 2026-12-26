@@ -942,7 +942,7 @@ grant select (id, store_name, tagline, logo_path, favicon_path, phone, whatsapp,
 grant select on public.admin_products, public.product_views, public.ai_processing_jobs,
   public.audit_logs to authenticated;
 grant select on public.profiles, public.user_roles, public.staff_profiles to authenticated;
-grant update on public.store_settings to authenticated;
+grant select, update on public.store_settings to authenticated;
 grant execute on function public.has_role(uuid, public.app_role),
   public.set_staff_access(uuid, public.app_role, boolean, text[], text) to authenticated;
 grant select, insert, update on public.categories, public.brands to authenticated;
