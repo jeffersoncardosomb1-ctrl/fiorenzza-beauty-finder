@@ -29,7 +29,7 @@ import { downloadBlob } from "@/lib/images";
 import { db, publicUrl } from "@/lib/supabase";
 import type { AdminSettings, Permission, Profile, StoreColors } from "@/lib/types";
 import { brandColors, FIORENZZA_COLORS } from "@/lib/branding";
-import brandAsset from "@/assets/fiorenzza-wordmark.png.asset.json";
+import brandAsset from "@/assets/fiorenzza-logo-lisa.png.asset.json";
 
 export const Route = createFileRoute("/admin/configuracoes")({ component: SettingsPage });
 
