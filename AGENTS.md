@@ -31,6 +31,7 @@ use the editor.
 
 
 ## App architecture
+- Lovable Cloud provides the connected database, authentication and storage; keep its generated configuration to preserve the connection when publishing.
 - Digital catalog for Fiorenzza Beauty, in Brazilian Portuguese. No cart, checkout, stock or finance. Never seed fictional products.
 - `src/routes/_public/*` is the public catalog (SSR); `src/routes/admin/*` is the private panel (client only); `src/routes/api/*` and `src/backend/*` run on the server.
 - `docs/database/schema.sql` is the reference schema. Lovable applies it and owns later changes. Access rules live in RLS and triggers; the UI only mirrors them.
