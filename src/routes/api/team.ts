@@ -39,12 +39,11 @@ export const Route = createFileRoute("/api/team")({
                 : `Não foi possível criar a conta: ${error.message}`,
             );
           // Com a identidade do administrador, para a auditoria registrar quem concedeu o acesso.
-          const { data: updated, error: failure } = await client
-            .from("profiles")
-            .update({ full_name, role, permissions, is_active: true })
-            .eq("id", data.user.id)
-            .select("id");
-          if (failure || !updated?.length) {
+          const { error: failure } = await client.rpc("set_staff_access", {
+            p_id: data.user.id, p_full_name: full_name, p_role: role,
+            p_permissions: permissions, p_is_active: true,
+          });
+          if (failure) {
             await service.auth.admin.deleteUser(data.user.id);
             throw new ApiError(500, "Não foi possível liberar o acesso. Nenhuma conta foi criada.");
           }

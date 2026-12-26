@@ -496,7 +496,7 @@ function Team() {
     queryKey: ["team"],
     queryFn: async () => {
       const { data: rows } = await db()
-        .from("profiles")
+        .from("staff_profiles")
         .select("*")
         .order("created_at")
         .throwOnError();
@@ -505,7 +505,13 @@ function Team() {
   });
   const update = useAction(
     ({ id, ...values }: Partial<Profile> & { id: string }) =>
-      Promise.resolve(db().from("profiles").update(values).eq("id", id).throwOnError()),
+      Promise.resolve(db().rpc("set_staff_access", {
+        p_id: id,
+        ...(values.role !== undefined ? { p_role: values.role } : {}),
+        ...(values.is_active !== undefined ? { p_is_active: values.is_active } : {}),
+        ...(values.permissions !== undefined ? { p_permissions: values.permissions } : {}),
+        ...(values.full_name !== undefined ? { p_full_name: values.full_name } : {}),
+      }).throwOnError()),
     { success: "Acesso atualizado.", keys: ["team", "profile"] },
   );
   const blank = {

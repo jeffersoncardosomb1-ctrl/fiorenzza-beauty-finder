@@ -43,77 +43,119 @@ create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   full_name text not null default '',
   email text not null default '',
-  role public.app_role not null default 'operator',
-  -- Contas nascem inativas: só um administrador concede acesso ao painel.
   is_active boolean not null default false,
-  -- publish: publicar e alterar itens publicados | catalog: categorias e marcas
-  -- marketing: promoções e banners. Administradores têm todas implicitamente.
-  permissions text[] not null default '{}'
-    check (permissions <@ array['publish', 'catalog', 'marketing']),
+  permissions text[] not null default '{}' check (permissions <@ array['publish', 'catalog', 'marketing']),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
+-- Permissões de função nunca ficam em campos de perfil editáveis.
+create table public.user_roles (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  role public.app_role not null default 'operator'
+);
+alter table public.user_roles enable row level security;
+
+-- Reserva consumida uma única vez; sem acesso pelo navegador e sem FK que a reabra ao excluir conta.
+create table public.initial_admin_setup (
+  singleton boolean primary key default true check (singleton),
+  email text not null unique,
+  claimed_user_id uuid,
+  claimed_at timestamptz
+);
+alter table public.initial_admin_setup enable row level security;
+insert into public.initial_admin_setup (email) values ('jeffersoncardosomb@gmail.com');
+
+create function public.has_role(_user_id uuid, _role public.app_role) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.user_roles r join public.profiles p on p.id = r.user_id
+    where r.user_id = _user_id and r.role = _role and p.is_active);
+$$;
+
 create function public.is_staff() returns boolean
 language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.profiles p where p.id = auth.uid() and p.is_active);
+  select exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.is_active);
 $$;
-
 create function public.is_admin() returns boolean
 language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.profiles p
-    where p.id = auth.uid() and p.is_active and p.role = 'admin');
+  select public.has_role((select auth.uid()), 'admin');
 $$;
-
 create function public.has_permission(p_permission text) returns boolean
 language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.profiles p
-    where p.id = auth.uid() and p.is_active
-      and (p.role = 'admin' or p_permission = any (p.permissions)));
+  select exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.is_active
+    and (public.has_role(p.id, 'admin') or p_permission = any(p.permissions)));
 $$;
+
+create view public.staff_profiles with (security_invoker = on) as
+  select p.*, r.role from public.profiles p join public.user_roles r on r.user_id = p.id;
 
 create function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$
+declare v_setup public.initial_admin_setup;
 begin
-  insert into public.profiles (id, email, full_name)
-  values (new.id, coalesce(new.email, ''), coalesce(new.raw_user_meta_data ->> 'full_name', ''))
-  on conflict (id) do nothing;
+  if tg_op = 'INSERT' then
+    insert into public.profiles (id, email) values (new.id, coalesce(new.email, '')) on conflict (id) do nothing;
+    insert into public.user_roles (user_id) values (new.id) on conflict (user_id) do nothing;
+  end if;
+  -- Somente conta confirmada criada pela área privada; metadados nunca concedem funções.
+  if new.email_confirmed_at is not null then
+    perform pg_advisory_xact_lock(hashtext('fiorenzza:staff_access'));
+    select * into v_setup from public.initial_admin_setup where singleton for update;
+    if v_setup.claimed_user_id is null and lower(new.email) = v_setup.email
+       and not exists (select 1 from public.user_roles r where r.role = 'admin') then
+      update public.user_roles set role = 'admin' where user_id = new.id;
+      update public.profiles set is_active = true where id = new.id;
+      update public.initial_admin_setup set claimed_user_id = new.id, claimed_at = now() where singleton;
+    end if;
+  end if;
   return new;
 end $$;
-
-create trigger on_auth_user_created after insert on auth.users
+create trigger on_auth_user_created after insert or update of email_confirmed_at on auth.users
   for each row execute function public.handle_new_user();
 
 create function public.protect_last_admin() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  if old.role = 'admin' and old.is_active
-     and (tg_op = 'DELETE' or new.role <> 'admin' or not new.is_active)
-     and not exists (select 1 from public.profiles p
-       where p.id <> old.id and p.role = 'admin' and p.is_active) then
-    raise exception 'A loja precisa de ao menos um administrador ativo.' using errcode = 'P0001';
+  perform pg_advisory_xact_lock(hashtext('fiorenzza:staff_access'));
+  if old.is_active and public.has_role(old.id, 'admin')
+    and (tg_op = 'DELETE' or not new.is_active)
+    and not exists (select 1 from public.user_roles r join public.profiles p on p.id = r.user_id
+      where r.user_id <> old.id and r.role = 'admin' and p.is_active) then
+    raise exception 'A loja precisa de ao menos um administrador ativo.';
   end if;
   return case when tg_op = 'DELETE' then old else new end;
 end $$;
-
 create trigger profiles_protect_last_admin before update or delete on public.profiles
   for each row execute function public.protect_last_admin();
 create trigger profiles_updated_at before update on public.profiles
   for each row execute function public.set_updated_at();
 
--- Primeiro acesso: executar no editor SQL depois de criar o usuário na autenticação.
---   select public.promote_admin('email@exemplo.com');
-create function public.promote_admin(p_email text) returns text
+create function public.protect_last_admin_role() returns trigger
 language plpgsql security definer set search_path = '' as $$
-declare v_id uuid;
 begin
-  select id into v_id from auth.users where lower(email) = lower(trim(p_email));
-  if v_id is null then
-    raise exception 'Nenhum usuário com esse e-mail. Crie-o primeiro na autenticação.';
+  perform pg_advisory_xact_lock(hashtext('fiorenzza:staff_access'));
+  if old.role = 'admin' and (tg_op = 'DELETE' or new.role <> 'admin')
+    and exists (select 1 from public.profiles p where p.id = old.user_id and p.is_active)
+    and not exists (select 1 from public.user_roles r join public.profiles p on p.id = r.user_id
+      where r.user_id <> old.user_id and r.role = 'admin' and p.is_active) then
+    raise exception 'A loja precisa de ao menos um administrador ativo.';
   end if;
-  insert into public.profiles (id, email, role, is_active) values (v_id, lower(trim(p_email)), 'admin', true)
-  on conflict (id) do update set role = 'admin', is_active = true;
-  return 'Administrador ativado: ' || p_email;
+  return case when tg_op = 'DELETE' then old else new end;
+end $$;
+create trigger roles_protect_last_admin before update or delete on public.user_roles
+  for each row execute function public.protect_last_admin_role();
+
+-- Alterações da equipe são atômicas e verificadas no banco, não pela tela.
+create function public.set_staff_access(p_id uuid, p_role public.app_role default null,
+  p_is_active boolean default null, p_permissions text[] default null, p_full_name text default null)
+returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform pg_advisory_xact_lock(hashtext('fiorenzza:staff_access'));
+  if not public.is_admin() then raise exception 'Acesso negado.' using errcode = '42501'; end if;
+  if not exists (select 1 from public.profiles where id = p_id) then raise exception 'Conta não encontrada.'; end if;
+  update public.user_roles set role = coalesce(p_role, role) where user_id = p_id;
+  update public.profiles set is_active = coalesce(p_is_active, is_active),
+    permissions = coalesce(p_permissions, permissions), full_name = coalesce(p_full_name, full_name) where id = p_id;
 end $$;
 
 -- ============================================================ Configurações (linha única)
@@ -809,8 +851,8 @@ alter table public.audit_logs enable row level security;
 
 create policy "perfil próprio ou admin" on public.profiles for select to authenticated
   using (id = auth.uid() or public.is_admin());
-create policy "admin gerencia perfis" on public.profiles for update to authenticated
-  using (public.is_admin()) with check (public.is_admin());
+create policy "função própria ou admin" on public.user_roles for select to authenticated
+  using (user_id = (select auth.uid()) or (select public.is_admin()));
 
 create policy "público lê configurações" on public.store_settings for select to anon using (true);
 create policy "equipe lê configurações" on public.store_settings for select to authenticated using (public.is_staff());
@@ -899,7 +941,10 @@ grant select (id, store_name, tagline, logo_path, favicon_path, phone, whatsapp,
 -- Equipe: o RLS acima decide quem faz o quê.
 grant select on public.admin_products, public.product_views, public.ai_processing_jobs,
   public.audit_logs to authenticated;
-grant select, update on public.profiles, public.store_settings to authenticated;
+grant select on public.profiles, public.user_roles, public.staff_profiles to authenticated;
+grant update on public.store_settings to authenticated;
+grant execute on function public.has_role(uuid, public.app_role),
+  public.set_staff_access(uuid, public.app_role, boolean, text[], text) to authenticated;
 grant select, insert, update on public.categories, public.brands to authenticated;
 grant select, insert, update, delete on public.products, public.product_images,
   public.promotions, public.promotion_products, public.banners to authenticated;
@@ -917,12 +962,7 @@ grant execute on function public.slugify(text), public.is_admin(), public.has_pe
   to authenticated;
 
 -- ============================================================ Armazenamento
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
-  ('product-originals', 'product-originals', false, 15728640, array['image/jpeg', 'image/png', 'image/webp']),
-  ('product-images', 'product-images', true, 10485760, array['image/jpeg', 'image/png', 'image/webp']),
-  ('banners', 'banners', true, 10485760, array['image/jpeg', 'image/png', 'image/webp']),
-  ('brand-identity', 'brand-identity', true, 2097152,
-    array['image/jpeg', 'image/png', 'image/webp', 'image/x-icon', 'image/vnd.microsoft.icon']);
+-- Buckets são configurados pelas ferramentas de armazenamento do Lovable Cloud.
 
 create policy "equipe lê arquivos do catálogo" on storage.objects for select to authenticated
   using (bucket_id in ('product-originals', 'product-images', 'banners', 'brand-identity') and public.is_staff());

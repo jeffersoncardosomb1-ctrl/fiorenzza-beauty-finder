@@ -52,6 +52,12 @@ export type Auth =
   | { state: "inactive"; profile: Profile | null }
   | { state: "ready"; profile: Profile; can: (p: Permission) => boolean; isAdmin: boolean };
 
+/** Espelha o acesso protegido pelo banco; perfil inativo nunca recebe permissões. */
+export function staffAccess(profile: Pick<Profile, "is_active" | "role" | "permissions">) {
+  const isAdmin = profile.is_active && profile.role === "admin";
+  return { isAdmin, can: (p: Permission) => profile.is_active && (isAdmin || profile.permissions.includes(p)) };
+}
+
 export function useAuth(): Auth {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   useEffect(() => {
@@ -65,7 +71,7 @@ export function useAuth(): Auth {
     staleTime: 60_000,
     queryFn: async () => {
       const { data } = await db()
-        .from("profiles")
+        .from("staff_profiles")
         .select("*")
         .eq("id", userId!)
         .maybeSingle()
@@ -79,12 +85,11 @@ export function useAuth(): Auth {
   if (profile.isPending) return { state: "loading" };
   if (!profile.data?.is_active) return { state: "inactive", profile: profile.data };
   const data = profile.data;
-  const isAdmin = data.role === "admin";
+  const access = staffAccess(data);
   return {
     state: "ready",
     profile: data,
-    isAdmin,
-    can: (p) => isAdmin || data.permissions.includes(p),
+    ...access,
   };
 }
 
