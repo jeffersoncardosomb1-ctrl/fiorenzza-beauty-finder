@@ -29,5 +29,11 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
+
 ## App architecture
-- Keep this lightweight demonstration catalog in the home route with static example products; no commerce service is needed for a presentation-only screen.
+- Digital catalog for Fiorenzza Beauty, in Brazilian Portuguese. No cart, checkout, stock or finance. Never seed fictional products.
+- `src/routes/_public/*` is the public catalog (SSR); `src/routes/admin/*` is the private panel (client only); `src/routes/api/*` and `src/backend/*` run on the server.
+- `docs/database/schema.sql` is the reference schema. Lovable applies it and owns later changes. Access rules live in RLS and triggers; the UI only mirrors them.
+- Public pages read through `publicDb()` (always anonymous) and the `catalog_products` view. Prices reach the public only through `product_pricing()`.
+- AI never redraws packaging: it returns a cutout or mask that is applied to the original photo (`src/lib/images.ts`). Facts not read from the label go to `review_fields` and block publishing.
+- Setup steps for the store owner: `docs/CONFIGURACAO.md`.

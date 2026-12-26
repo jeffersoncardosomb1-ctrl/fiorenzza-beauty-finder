@@ -1,6 +1,8 @@
-# Fiorenzza Beauty Finder
+# Fiorenzza Beauty
 
-crie uma tela de catologo simples, "catalogoFiorenzza Beuty" sem gastar os creditos todos.
+Catálogo digital com cadastro de produtos por fotografia e IA.
+
+**Para colocar no ar, siga [docs/CONFIGURACAO.md](docs/CONFIGURACAO.md).**
 
 This project was built with [Lovable](https://lovable.dev).
 

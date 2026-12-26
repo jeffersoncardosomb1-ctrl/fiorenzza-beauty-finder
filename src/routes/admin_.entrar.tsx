@@ -1,0 +1,102 @@
+import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
+import { BusyButton, Notice } from "@/components/admin/ui";
+import { AuthPage } from "@/components/admin/auth-page";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { errorMessage, useAuth } from "@/lib/admin";
+import { db, isSupabaseConfigured } from "@/lib/supabase";
+
+export const Route = createFileRoute("/admin_/entrar")({
+  ssr: false,
+  head: () => ({
+    meta: [
+      { title: "Entrar | Fiorenzza Beauty" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
+  component: () => (isSupabaseConfigured ? <Login /> : <Navigate to="/admin" replace />),
+});
+
+function Login() {
+  const auth = useAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  if (auth.state === "ready" || auth.state === "inactive") return <Navigate to="/admin" replace />;
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const { error: failure } = await db().auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+    setBusy(false);
+    if (failure)
+      setError(
+        failure.code === "invalid_credentials"
+          ? "E-mail ou senha incorretos."
+          : failure.code === "over_request_rate_limit"
+            ? "Muitas tentativas. Aguarde alguns minutos."
+            : errorMessage(failure),
+      );
+  };
+  const recover = async () => {
+    if (!email.trim()) return setError("Digite seu e-mail para receber o link de redefinição.");
+    setError(null);
+    const { error: failure } = await db().auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/admin/nova-senha`,
+    });
+    if (failure) setError(errorMessage(failure));
+    else toast.success("Se houver uma conta com este e-mail, o link chegará em instantes.");
+  };
+
+  return (
+    <AuthPage title="Entrar no painel">
+      <form onSubmit={(e) => void submit(e)} className="mt-8 space-y-5">
+        {error && <Notice tone="error">{error}</Notice>}
+        <div className="space-y-2">
+          <Label htmlFor="email">E-mail</Label>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="username"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="password">Senha</Label>
+          <Input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+        <BusyButton busy={busy} type="submit" className="h-11 w-full">
+          Entrar
+        </BusyButton>
+      </form>
+      <div className="mt-6 flex justify-between text-sm">
+        <button
+          type="button"
+          onClick={() => void recover()}
+          className="py-2 underline underline-offset-4"
+        >
+          Esqueci a senha
+        </button>
+        <Link to="/" className="py-2 text-muted-foreground hover:text-ink">
+          Ver o catálogo
+        </Link>
+      </div>
+    </AuthPage>
+  );
+}
