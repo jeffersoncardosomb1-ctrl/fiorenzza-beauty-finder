@@ -1,29 +1,27 @@
 # Colocar o catálogo no ar
 
-O código está completo, mas o banco e as chaves são gerenciados pelo Lovable e precisam ser ativados por lá. Até isso acontecer, o público vê "Nosso catálogo está quase pronto" e o painel mostra o que falta.
+O Lovable Cloud está conectado e a estrutura do catálogo foi aplicada. O cadastro público está bloqueado e a entrada por e-mail e senha está habilitada. Não reaplique o esquema inicial.
 
 ## 1. Banco de dados
 
-1. No editor do Lovable, ative o **Lovable Cloud**.
-2. Envie esta mensagem no chat:
+As tabelas, permissões e regras do catálogo já foram preparadas. A reserva do primeiro administrador é privada: visitantes não podem lê-la, alterá-la ou conceder funções a si mesmos.
 
-   > Aplique o conteúdo de `docs/database/schema.sql` como uma única migração, exatamente como está, sem alterar políticas, permissões, funções ou nomes. Não crie telas nem mude o código do aplicativo.
-
-3. Nas configurações de autenticação, **desative o cadastro público** de usuários. Mesmo que fique ativo, contas novas nascem sem acesso ao painel.
-4. Inclua `https://SEU-DOMINIO/admin/nova-senha` nos endereços de redirecionamento, para a recuperação de senha funcionar.
+Os endereços do Lovable são gerenciados automaticamente. Se usar outro domínio, confira os endereços de redirecionamento em **Mais → Usuários → Configurações → Avançado**, incluindo o caminho `/admin/nova-senha`.
 
 O arquivo foi escrito para um banco vazio e deve ser executado uma vez só. Mudanças posteriores no esquema devem ser pedidas ao Lovable.
 
 ## 2. Primeiro administrador
 
-1. Crie seu usuário (e-mail e senha) na área de usuários do Lovable Cloud.
-2. Execute no editor SQL, com o seu e-mail:
+1. No editor, abra **Mais → Usuários → Adicionar usuário → Criar novo usuário**.
+2. Use **jeffersoncardosomb@gmail.com** e defina uma senha forte com pelo menos 10 caracteres. Não envie a senha pelo chat.
+3. A conta confirmada desse e-mail recebe automaticamente o primeiro acesso administrativo. A reserva só pode ser consumida uma vez; outras contas permanecem sem acesso.
+4. Entre em `/admin/entrar` usando o e-mail e a senha criados. Não é necessário executar `promote_admin` ou qualquer comando de promoção.
 
-   ```sql
-   select public.promote_admin('seu-email@exemplo.com');
-   ```
+As funções administrativas ficam separadas dos dados pessoais. As mudanças de acesso são verificadas pelo banco e o último administrador ativo não pode ser removido.
 
-3. Entre em `/admin`. As demais contas são criadas em **Configurações > Equipe**.
+### Armazenamento pendente
+
+`product-originals` foi criado como privado, com limite de 15 MB. A configuração do workspace bloqueou a criação de `product-images`, `banners` e `brand-identity` como públicos. Um proprietário ou administrador do workspace precisa permitir buckets públicos em **Settings → Data**; depois, solicite novamente a criação dos três buckets. Não foram criados como privados e as políticas existentes não foram alteradas por essa configuração de armazenamento.
 
 ## 3. Inteligência artificial
 
