@@ -8,6 +8,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/bodoni-moda/index.css";
+@import "@fontsource-variable/figtree/index.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -32,6 +34,13 @@
  */
 
 @theme inline {
+  --font-display: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ivory: var(--ivory);
+  --color-beige: var(--beige);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-ink: var(--ink);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -74,76 +83,53 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+ * Paleta Fiorenzza. As cinco cores-base podem ser trocadas em Configurações: o layout público
+ * redefine --ivory, --beige, --gold, --ink e --paper, e os demais tokens derivam delas.
+ */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: var(--card);
-  --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
+  --radius: 0.25rem;
+  --ivory: oklch(0.9771 0.0074 80.7);
+  --beige: oklch(0.8408 0.0315 72.1);
+  --gold: oklch(0.7 0.0861 83.7);
+  --ink: oklch(0.243 0.0049 355.2);
+  --paper: oklch(1 0 0);
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
+  /* O dourado puro não tem contraste para texto pequeno: use gold-deep em letras. */
+  --gold-deep: color-mix(in oklab, var(--gold) 66%, var(--ink));
+
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --primary: var(--ink);
+  --primary-foreground: var(--ivory);
+  --secondary: color-mix(in oklab, var(--beige) 40%, var(--ivory));
+  --secondary-foreground: var(--ink);
+  --muted: color-mix(in oklab, var(--beige) 24%, var(--ivory));
+  --muted-foreground: color-mix(in oklab, var(--ink) 72%, var(--ivory));
+  --accent: color-mix(in oklab, var(--beige) 34%, var(--ivory));
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.5 0.16 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: color-mix(in oklab, var(--beige) 65%, var(--ivory));
+  --input: color-mix(in oklab, var(--beige) 90%, var(--ink));
+  --ring: var(--gold);
+  --chart-1: var(--gold);
+  --chart-2: var(--beige);
+  --chart-3: var(--ink);
+  --chart-4: var(--gold-deep);
+  --chart-5: var(--muted-foreground);
+  --sidebar: var(--ink);
+  --sidebar-foreground: var(--ivory);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: color-mix(in oklab, var(--ink) 84%, var(--ivory));
+  --sidebar-accent-foreground: var(--ivory);
+  --sidebar-border: color-mix(in oklab, var(--ink) 80%, var(--ivory));
+  --sidebar-ring: var(--gold);
 }
 
 @layer base {
@@ -151,87 +137,56 @@
     border-color: var(--color-border);
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Menos de 16px faz o iOS dar zoom ao focar o campo. */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-/* Fiorenzza: soft botanical editorial palette. */
-:root {
-  --background: oklch(0.99 0.004 75); --foreground: oklch(0.30 0.035 315);
-  --card: oklch(1 0 0); --card-foreground: var(--foreground);
-  --primary: oklch(0.46 0.09 316); --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.022 319); --secondary-foreground: var(--primary);
-  --muted: oklch(0.96 0.01 75); --muted-foreground: oklch(0.52 0.018 315);
-  --accent: var(--secondary); --accent-foreground: var(--primary);
-  --border: oklch(0.91 0.014 315); --input: var(--border); --ring: var(--primary);
-  --rose: oklch(0.94 0.023 14); --peach: oklch(0.95 0.026 49); --sage: oklch(0.94 0.015 148);
-  --lavender: oklch(0.94 0.027 305); --sand: oklch(0.95 0.024 83);
-  --bottle-pink: oklch(0.76 0.066 15); --bottle-light: oklch(0.90 0.025 30);
-  --bottle-dark: oklch(0.36 0.02 316); --bottle-gold: oklch(0.72 0.052 76);
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
-html { scroll-behavior: smooth; scroll-padding-top: 25px; }
-body { margin: 0; font-family: Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-button, a, input { -webkit-tap-highlight-color: transparent; }
-button, a { transition: background .2s, color .2s; } button { cursor: pointer; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
-.top-note { background: var(--secondary); color: var(--primary); display: flex; justify-content: center; align-items: center; gap: 9px; font-size: 11px; letter-spacing: .4px; padding: 11px; }
-.site-header { max-width: 1120px; margin: auto; height: 104px; display: flex; align-items: center; justify-content: space-between; }
-.wordmark { font-family: Georgia, serif; font-size: 32px; letter-spacing: -1.3px; text-decoration: none; color: var(--foreground); line-height: 1; display: block; }
-.wordmark span { display: block; text-align: center; font: 9px Arial, sans-serif; letter-spacing: 5px; margin: 9px 0 0 5px; }
-.header-caption { font-size: 9px; letter-spacing: 2.5px; color: var(--muted-foreground); }
-.header-love { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted-foreground); }
-.intro { margin: 0 auto; max-width: 1120px; background: var(--secondary); border-radius: 6px; min-height: 370px; display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; }
-.intro-copy { padding: 46px 52px; position: relative; z-index: 1; }
-.eyebrow { font-size: 9px; letter-spacing: 2px; color: var(--primary); display: flex; align-items: center; gap: 8px; font-weight: 600; }
-.eyebrow span { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
-h1 { font: 52px/1.12 Georgia, serif; letter-spacing: -1.7px; margin: 20px 0 16px; } h1 em { font-weight: normal; color: var(--primary); }
-.intro-copy p { color: var(--muted-foreground); font-size: 13px; line-height: 1.9; }
-.explore { margin-top: 24px; display: inline-flex; gap: 25px; align-items: center; text-decoration: none; background: var(--primary); color: var(--primary-foreground); padding: 13px 20px; border-radius: 4px; font-size: 12px; }
-.explore:hover { opacity: .9; }
-.intro-art { position: relative; min-height: 370px; }
-.art-circle { position: absolute; width: 310px; height: 310px; background: color-mix(in oklch, var(--primary) 7%, var(--secondary)); border-radius: 50%; top: 26px; left: 48px; }
-.art-sparkle { position: absolute; right: 56px; top: 42px; font-size: 52px; color: var(--primary); }
-.hero-bottle { position: absolute; left: 35px; top: 40px; transform: rotate(-9deg) scale(1.28); width: 270px; }
-.hero-jar { position: absolute; left: 189px; top: 138px; transform: rotate(7deg) scale(1.07); width: 220px; }
-.intro-art .product-art { background: transparent; }
-.art-caption { position: absolute; bottom: 35px; right: 48px; font: italic 21px Georgia, serif; color: var(--primary); }
-.values { display: flex; justify-content: center; gap: 100px; padding: 26px 0; border-bottom: 1px solid var(--border); max-width: 1120px; margin: auto; }
-.values span { display: flex; gap: 9px; align-items: center; font-size: 11px; color: var(--muted-foreground); }
-.values svg { color: var(--primary); }
-.catalog { max-width: 1120px; margin: 57px auto 0; }
-.catalog-heading { display: flex; justify-content: space-between; align-items: flex-end; }
-h2 { font: 35px Georgia, serif; letter-spacing: -.8px; margin: 12px 0 0; } .catalog-heading h2 span { color: var(--primary); }
-.search-box { border: 1px solid var(--border); border-radius: 5px; display: flex; align-items: center; gap: 10px; padding: 12px 15px; width: 310px; color: var(--muted-foreground); background: var(--card); }
-.search-box input { min-width: 0; width: 100%; font-size: 11px; border: 0; background: transparent; color: var(--foreground); outline: none; }
-.search-box:focus-within { border-color: var(--primary); }
-.filter-line { display: flex; justify-content: space-between; align-items: center; margin: 26px 0; gap: 16px; }
-.categories { display: flex; gap: 8px; flex-wrap: wrap; }.categories button { font-size: 11px; color: var(--muted-foreground); padding: 10px 18px; border: 1px solid var(--border); border-radius: 25px; background: transparent; }
-.categories button[aria-pressed=true] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }.categories button:hover { background: var(--secondary); color: var(--primary); }
-.product-count { font-size: 11px; color: var(--muted-foreground); white-space: nowrap; }
-.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
-.product-card { overflow: hidden; border: 1px solid var(--border); border-radius: 7px; background: var(--card); }
-.product-picture { position: relative; }.product-badge { position: absolute; top: 16px; left: 16px; font-size: 9px; border-radius: 3px; background: var(--card); color: var(--primary); padding: 6px 9px; }
-.product-art { height: 230px; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; }
-.rose { background: var(--rose); }.peach { background: var(--peach); }.sage { background: var(--sage); }.lavender { background: var(--lavender); }.sand { background: var(--sand); }
-.bottle { z-index: 1; position: relative; display: flex; align-items: center; flex-direction: column; filter: drop-shadow(9px 10px 7px color-mix(in oklch, var(--foreground) 13%, transparent)); transform: rotate(-5deg); transition: transform .3s; }
-.product-card:hover .bottle { transform: rotate(0deg) translateY(-4px); }
-.bottle-cap { width: 30px; height: 47px; background: linear-gradient(90deg, var(--bottle-dark), color-mix(in oklch, var(--bottle-dark) 65%, var(--card)), var(--bottle-dark)); border-radius: 6px 6px 0 0; }
-.bottle-body { width: 76px; height: 110px; background: linear-gradient(100deg, var(--bottle-pink), var(--bottle-light) 38%, var(--bottle-pink)); border-radius: 13px 13px 9px 9px; display: flex; align-items: center; justify-content: center; flex-direction: column; border: 1px solid color-mix(in oklch, var(--card) 45%, transparent); }
-.bottle-brand { font: 8px Georgia, serif; letter-spacing: 1px; }.bottle-rule { height: 1px; width: 23px; background: var(--foreground); opacity: .35; margin: 8px 0; }.bottle-label { font-size: 5px; line-height: 1.8; letter-spacing: 1px; text-align: center; }
-.product-shadow { position: absolute; width: 115px; height: 12px; background: color-mix(in oklch, var(--foreground) 12%, transparent); filter: blur(7px); border-radius: 50%; bottom: 28px; }
-.jar { transform: rotate(0deg); padding-top: 30px; }.jar .bottle-cap { width: 125px; height: 22px; border-radius: 8px 8px 2px 2px; background: linear-gradient(90deg, var(--bottle-light), var(--card), var(--bottle-light)); }.jar .bottle-body { width: 120px; height: 66px; background: linear-gradient(90deg, var(--bottle-light), var(--card), var(--bottle-light)); border-radius: 3px 3px 17px 17px; }.jar .bottle-rule { margin: 4px; }
-.lipstick .bottle-cap { width: 25px; height: 61px; background: linear-gradient(90deg, var(--bottle-pink), oklch(0.58 0.12 17)); border-radius: 17px 4px 0 0; }.lipstick .bottle-body { width: 45px; height: 78px; background: linear-gradient(90deg, var(--bottle-dark), oklch(0.49 0.025 315), var(--bottle-dark)); color: var(--bottle-light); border-radius: 1px 1px 3px 3px; border-top: 10px solid var(--bottle-gold); }.lipstick .bottle-label { display: none; }
-.perfume .bottle-cap { width: 43px; height: 33px; background: var(--bottle-gold); border-radius: 3px 3px 0 0; }.perfume .bottle-body { width: 106px; height: 112px; border-radius: 12px; background: linear-gradient(110deg, var(--lavender), color-mix(in oklch, var(--primary) 18%, var(--card))); }.perfume .bottle-brand { background: var(--card); padding: 17px 9px; }.perfume .bottle-label, .perfume .bottle-rule { display: none; }
-.oil .bottle-cap { width: 30px; height: 27px; }.oil .bottle-body { width: 66px; height: 143px; background: linear-gradient(100deg, var(--bottle-gold), var(--sand), var(--bottle-gold)); }
-.gloss .bottle-cap { width: 29px; height: 58px; }.gloss .bottle-body { width: 29px; height: 93px; border-radius: 0 0 4px 4px; }.gloss .bottle-brand { writing-mode: vertical-rl; font-size: 7px; }.gloss .bottle-label, .gloss .bottle-rule { display: none; }
-.product-info { padding: 21px 22px; }.product-category { font-size: 9px; letter-spacing: 1.3px; text-transform: uppercase; color: var(--primary); }h3 { font: 19px Georgia, serif; margin: 9px 0; }.product-info p { font-size: 11px; color: var(--muted-foreground); margin: 0; }.product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 23px; }.product-bottom strong { font-size: 15px; font-weight: 500; }.product-bottom button { border: none; background: transparent; color: var(--primary); font-size: 10px; display: flex; gap: 5px; align-items: center; padding: 4px 0; }.product-bottom button:hover { text-decoration: underline; }
-.sample-note { color: var(--muted-foreground); font-size: 10px; text-align: center; margin: 24px 0; line-height: 1.7; }
-.empty { display: flex; flex-direction: column; align-items: center; padding: 70px 20px; background: var(--muted); }.empty p { font-size: 13px; }
-.closing { max-width: 1120px; margin: 43px auto; text-align: center; padding: 38px; background: var(--secondary); border-radius: 5px; }.closing svg { color: var(--primary); margin: auto; }.closing h2 { font-size: 26px; }.closing p { font-size: 12px; color: var(--muted-foreground); margin-top: 14px; }
-footer { max-width: 1120px; margin: auto; padding: 30px 0 40px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }footer .wordmark { font-size: 25px; }footer p, footer>span { font-size: 10px; color: var(--muted-foreground); }
-.detail-dialog { border-radius: 12px; max-width: 430px; }.detail-dialog .product-art { border-radius: 6px; height: 200px; }.detail-size { font-size: 12px; color: var(--muted-foreground); }.detail-price { font-size: 23px; }.detail-dialog .sample-note { margin: 0; }
-@media(max-width: 1190px) { .site-header, .intro, .values, .catalog, .closing, footer { margin-left: 30px; margin-right: 30px; } }
-@media(max-width: 700px) { .site-header, .intro, .values, .catalog, .closing, footer { margin-left: 20px; margin-right: 20px; }.site-header { height: 88px; }.header-caption { display: none; }.header-love { font-size: 10px; }.wordmark { font-size: 27px; }.intro { grid-template-columns: 1fr; }.intro-copy { padding: 32px 27px 10px; }h1 { font-size: 42px; }.intro-art { min-height: 240px; }.art-circle { width: 220px; height: 220px; left: calc(50% - 110px); top: 0; }.hero-bottle { left: calc(50% - 140px); top: 0; transform: rotate(-9deg) scale(.9); }.hero-jar { left: calc(50% - 20px); top: 48px; transform: rotate(7deg) scale(.78); }.art-caption { bottom: 16px; right: 24px; font-size: 18px; }.art-sparkle { top: 10px; right: 30px; font-size: 35px; }.values { gap: 16px; padding: 20px 0; justify-content: space-between; }.values span { font-size: 9px; flex-direction: column; text-align: center; }.catalog { margin-top: 34px; }.catalog-heading { flex-direction: column; align-items: stretch; gap: 22px; }h2 { font-size: 30px; }.search-box { width: 100%; }.filter-line { align-items: flex-start; }.categories { gap: 6px; }.categories button { padding: 8px 12px; font-size: 10px; }.product-count { padding-top: 9px; font-size: 10px; }.product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 10px; }.product-art { height: 185px; }.product-info { padding: 15px 12px; }h3 { font-size: 16px; }.product-info p { font-size: 9px; line-height: 1.7; }.product-bottom { gap: 10px; align-items: flex-start; flex-direction: column; margin-top: 16px; }.product-bottom strong { font-size: 14px; }.product-badge { top: 10px; left: 10px; font-size: 8px; }.product-category { font-size: 8px; }.bottle { scale: .85; }.product-shadow { bottom: 15px; }.closing { padding: 30px 16px; }.closing h2 { font-size: 23px; }footer { gap: 20px; flex-wrap: wrap; }footer>span { width: 100%; }.desktop-break { display: none; } }
-@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+/* Xadrez que indica transparência na comparação de fotos. */
+@utility checkerboard {
+  background: repeating-conic-gradient(var(--muted) 0 25%, var(--paper) 0 50%) 0 0 / 20px 20px;
+}

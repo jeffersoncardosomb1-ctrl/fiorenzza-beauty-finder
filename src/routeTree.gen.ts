@@ -9,50 +9,527 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as PublicRouteImport } from './routes/_public'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PublicIndexRouteImport } from './routes/_public/index'
+import { Route as PublicCatalogoRouteImport } from './routes/_public/catalogo'
+import { Route as PublicFavoritosRouteImport } from './routes/_public/favoritos'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminBannersRouteImport } from './routes/admin/banners'
+import { Route as AdminCadastroRouteImport } from './routes/admin/cadastro'
+import { Route as AdminCategoriasRouteImport } from './routes/admin/categorias'
+import { Route as AdminConfiguracoesRouteImport } from './routes/admin/configuracoes'
+import { Route as AdminMarcasRouteImport } from './routes/admin/marcas'
+import { Route as AdminPromocoesRouteImport } from './routes/admin/promocoes'
+import { Route as AdminEntrarRouteImport } from './routes/admin_.entrar'
+import { Route as AdminNovaSenhaRouteImport } from './routes/admin_.nova-senha'
+import { Route as ApiAiStatusRouteImport } from './routes/api/ai-status'
+import { Route as ApiAnalyzeProductRouteImport } from './routes/api/analyze-product'
+import { Route as ApiEnhanceProductImageRouteImport } from './routes/api/enhance-product-image'
+import { Route as ApiGenerateProductDescriptionRouteImport } from './routes/api/generate-product-description'
+import { Route as ApiTeamRouteImport } from './routes/api/team'
+import { Route as PublicProdutoSlugRouteImport } from './routes/_public/produto.$slug'
+import { Route as AdminProdutosIndexRouteImport } from './routes/admin/produtos/index'
+import { Route as AdminProdutosIdRouteImport } from './routes/admin/produtos/$id'
 
-const IndexRoute = IndexRouteImport.update({
+const PublicRoute = PublicRouteImport.update({
+  id: '/_public',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicCatalogoRoute = PublicCatalogoRouteImport.update({
+  id: '/catalogo',
+  path: '/catalogo',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicFavoritosRoute = PublicFavoritosRouteImport.update({
+  id: '/favoritos',
+  path: '/favoritos',
+  getParentRoute: () => PublicRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBannersRoute = AdminBannersRouteImport.update({
+  id: '/banners',
+  path: '/banners',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCadastroRoute = AdminCadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCategoriasRoute = AdminCategoriasRouteImport.update({
+  id: '/categorias',
+  path: '/categorias',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMarcasRoute = AdminMarcasRouteImport.update({
+  id: '/marcas',
+  path: '/marcas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPromocoesRoute = AdminPromocoesRouteImport.update({
+  id: '/promocoes',
+  path: '/promocoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEntrarRoute = AdminEntrarRouteImport.update({
+  id: '/admin_/entrar',
+  path: '/admin/entrar',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminNovaSenhaRoute = AdminNovaSenhaRouteImport.update({
+  id: '/admin_/nova-senha',
+  path: '/admin/nova-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiStatusRoute = ApiAiStatusRouteImport.update({
+  id: '/api/ai-status',
+  path: '/api/ai-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAnalyzeProductRoute = ApiAnalyzeProductRouteImport.update({
+  id: '/api/analyze-product',
+  path: '/api/analyze-product',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiEnhanceProductImageRoute = ApiEnhanceProductImageRouteImport.update({
+  id: '/api/enhance-product-image',
+  path: '/api/enhance-product-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGenerateProductDescriptionRoute =
+  ApiGenerateProductDescriptionRouteImport.update({
+    id: '/api/generate-product-description',
+    path: '/api/generate-product-description',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiTeamRoute = ApiTeamRouteImport.update({
+  id: '/api/team',
+  path: '/api/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicProdutoSlugRoute = PublicProdutoSlugRouteImport.update({
+  id: '/produto/$slug',
+  path: '/produto/$slug',
+  getParentRoute: () => PublicRoute,
+} as any)
+const AdminProdutosIndexRoute = AdminProdutosIndexRouteImport.update({
+  id: '/produtos/',
+  path: '/produtos/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProdutosIdRoute = AdminProdutosIdRouteImport.update({
+  id: '/produtos/$id',
+  path: '/produtos/$id',
+  getParentRoute: () => AdminRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof PublicIndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/catalogo': typeof PublicCatalogoRoute
+  '/favoritos': typeof PublicFavoritosRoute
+  '/admin/banners': typeof AdminBannersRoute
+  '/admin/cadastro': typeof AdminCadastroRoute
+  '/admin/categorias': typeof AdminCategoriasRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/marcas': typeof AdminMarcasRoute
+  '/admin/promocoes': typeof AdminPromocoesRoute
+  '/admin/entrar': typeof AdminEntrarRoute
+  '/admin/nova-senha': typeof AdminNovaSenhaRoute
+  '/api/ai-status': typeof ApiAiStatusRoute
+  '/api/analyze-product': typeof ApiAnalyzeProductRoute
+  '/api/enhance-product-image': typeof ApiEnhanceProductImageRoute
+  '/api/generate-product-description': typeof ApiGenerateProductDescriptionRoute
+  '/api/team': typeof ApiTeamRoute
+  '/admin/': typeof AdminIndexRoute
+  '/produto/$slug': typeof PublicProdutoSlugRoute
+  '/admin/produtos/$id': typeof AdminProdutosIdRoute
+  '/admin/produtos/': typeof AdminProdutosIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/catalogo': typeof PublicCatalogoRoute
+  '/favoritos': typeof PublicFavoritosRoute
+  '/admin/banners': typeof AdminBannersRoute
+  '/admin/cadastro': typeof AdminCadastroRoute
+  '/admin/categorias': typeof AdminCategoriasRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/marcas': typeof AdminMarcasRoute
+  '/admin/promocoes': typeof AdminPromocoesRoute
+  '/admin/entrar': typeof AdminEntrarRoute
+  '/admin/nova-senha': typeof AdminNovaSenhaRoute
+  '/api/ai-status': typeof ApiAiStatusRoute
+  '/api/analyze-product': typeof ApiAnalyzeProductRoute
+  '/api/enhance-product-image': typeof ApiEnhanceProductImageRoute
+  '/api/generate-product-description': typeof ApiGenerateProductDescriptionRoute
+  '/api/team': typeof ApiTeamRoute
+  '/': typeof PublicIndexRoute
+  '/admin': typeof AdminIndexRoute
+  '/produto/$slug': typeof PublicProdutoSlugRoute
+  '/admin/produtos/$id': typeof AdminProdutosIdRoute
+  '/admin/produtos': typeof AdminProdutosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_public': typeof PublicRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_public/catalogo': typeof PublicCatalogoRoute
+  '/_public/favoritos': typeof PublicFavoritosRoute
+  '/admin/banners': typeof AdminBannersRoute
+  '/admin/cadastro': typeof AdminCadastroRoute
+  '/admin/categorias': typeof AdminCategoriasRoute
+  '/admin/configuracoes': typeof AdminConfiguracoesRoute
+  '/admin/marcas': typeof AdminMarcasRoute
+  '/admin/promocoes': typeof AdminPromocoesRoute
+  '/admin_/entrar': typeof AdminEntrarRoute
+  '/admin_/nova-senha': typeof AdminNovaSenhaRoute
+  '/api/ai-status': typeof ApiAiStatusRoute
+  '/api/analyze-product': typeof ApiAnalyzeProductRoute
+  '/api/enhance-product-image': typeof ApiEnhanceProductImageRoute
+  '/api/generate-product-description': typeof ApiGenerateProductDescriptionRoute
+  '/api/team': typeof ApiTeamRoute
+  '/_public/': typeof PublicIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/_public/produto/$slug': typeof PublicProdutoSlugRoute
+  '/admin/produtos/$id': typeof AdminProdutosIdRoute
+  '/admin/produtos/': typeof AdminProdutosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/sitemap.xml'
+    | '/catalogo'
+    | '/favoritos'
+    | '/admin/banners'
+    | '/admin/cadastro'
+    | '/admin/categorias'
+    | '/admin/configuracoes'
+    | '/admin/marcas'
+    | '/admin/promocoes'
+    | '/admin/entrar'
+    | '/admin/nova-senha'
+    | '/api/ai-status'
+    | '/api/analyze-product'
+    | '/api/enhance-product-image'
+    | '/api/generate-product-description'
+    | '/api/team'
+    | '/admin/'
+    | '/produto/$slug'
+    | '/admin/produtos/$id'
+    | '/admin/produtos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/sitemap.xml'
+    | '/catalogo'
+    | '/favoritos'
+    | '/admin/banners'
+    | '/admin/cadastro'
+    | '/admin/categorias'
+    | '/admin/configuracoes'
+    | '/admin/marcas'
+    | '/admin/promocoes'
+    | '/admin/entrar'
+    | '/admin/nova-senha'
+    | '/api/ai-status'
+    | '/api/analyze-product'
+    | '/api/enhance-product-image'
+    | '/api/generate-product-description'
+    | '/api/team'
+    | '/'
+    | '/admin'
+    | '/produto/$slug'
+    | '/admin/produtos/$id'
+    | '/admin/produtos'
+  id:
+    | '__root__'
+    | '/_public'
+    | '/admin'
+    | '/sitemap.xml'
+    | '/_public/catalogo'
+    | '/_public/favoritos'
+    | '/admin/banners'
+    | '/admin/cadastro'
+    | '/admin/categorias'
+    | '/admin/configuracoes'
+    | '/admin/marcas'
+    | '/admin/promocoes'
+    | '/admin_/entrar'
+    | '/admin_/nova-senha'
+    | '/api/ai-status'
+    | '/api/analyze-product'
+    | '/api/enhance-product-image'
+    | '/api/generate-product-description'
+    | '/api/team'
+    | '/_public/'
+    | '/admin/'
+    | '/_public/produto/$slug'
+    | '/admin/produtos/$id'
+    | '/admin/produtos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  PublicRoute: typeof PublicRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  AdminEntrarRoute: typeof AdminEntrarRoute
+  AdminNovaSenhaRoute: typeof AdminNovaSenhaRoute
+  ApiAiStatusRoute: typeof ApiAiStatusRoute
+  ApiAnalyzeProductRoute: typeof ApiAnalyzeProductRoute
+  ApiEnhanceProductImageRoute: typeof ApiEnhanceProductImageRoute
+  ApiGenerateProductDescriptionRoute: typeof ApiGenerateProductDescriptionRoute
+  ApiTeamRoute: typeof ApiTeamRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_public': {
+      id: '/_public'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PublicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public/': {
+      id: '/_public/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof PublicIndexRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/catalogo': {
+      id: '/_public/catalogo'
+      path: '/catalogo'
+      fullPath: '/catalogo'
+      preLoaderRoute: typeof PublicCatalogoRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/favoritos': {
+      id: '/_public/favoritos'
+      path: '/favoritos'
+      fullPath: '/favoritos'
+      preLoaderRoute: typeof PublicFavoritosRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/banners': {
+      id: '/admin/banners'
+      path: '/banners'
+      fullPath: '/admin/banners'
+      preLoaderRoute: typeof AdminBannersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/cadastro': {
+      id: '/admin/cadastro'
+      path: '/cadastro'
+      fullPath: '/admin/cadastro'
+      preLoaderRoute: typeof AdminCadastroRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/categorias': {
+      id: '/admin/categorias'
+      path: '/categorias'
+      fullPath: '/admin/categorias'
+      preLoaderRoute: typeof AdminCategoriasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/configuracoes': {
+      id: '/admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/admin/configuracoes'
+      preLoaderRoute: typeof AdminConfiguracoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/marcas': {
+      id: '/admin/marcas'
+      path: '/marcas'
+      fullPath: '/admin/marcas'
+      preLoaderRoute: typeof AdminMarcasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/promocoes': {
+      id: '/admin/promocoes'
+      path: '/promocoes'
+      fullPath: '/admin/promocoes'
+      preLoaderRoute: typeof AdminPromocoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin_/entrar': {
+      id: '/admin_/entrar'
+      path: '/admin/entrar'
+      fullPath: '/admin/entrar'
+      preLoaderRoute: typeof AdminEntrarRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin_/nova-senha': {
+      id: '/admin_/nova-senha'
+      path: '/admin/nova-senha'
+      fullPath: '/admin/nova-senha'
+      preLoaderRoute: typeof AdminNovaSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ai-status': {
+      id: '/api/ai-status'
+      path: '/api/ai-status'
+      fullPath: '/api/ai-status'
+      preLoaderRoute: typeof ApiAiStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/analyze-product': {
+      id: '/api/analyze-product'
+      path: '/api/analyze-product'
+      fullPath: '/api/analyze-product'
+      preLoaderRoute: typeof ApiAnalyzeProductRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/enhance-product-image': {
+      id: '/api/enhance-product-image'
+      path: '/api/enhance-product-image'
+      fullPath: '/api/enhance-product-image'
+      preLoaderRoute: typeof ApiEnhanceProductImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/generate-product-description': {
+      id: '/api/generate-product-description'
+      path: '/api/generate-product-description'
+      fullPath: '/api/generate-product-description'
+      preLoaderRoute: typeof ApiGenerateProductDescriptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/team': {
+      id: '/api/team'
+      path: '/api/team'
+      fullPath: '/api/team'
+      preLoaderRoute: typeof ApiTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_public/produto/$slug': {
+      id: '/_public/produto/$slug'
+      path: '/produto/$slug'
+      fullPath: '/produto/$slug'
+      preLoaderRoute: typeof PublicProdutoSlugRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/admin/produtos/': {
+      id: '/admin/produtos/'
+      path: '/produtos'
+      fullPath: '/admin/produtos/'
+      preLoaderRoute: typeof AdminProdutosIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/produtos/$id': {
+      id: '/admin/produtos/$id'
+      path: '/produtos/$id'
+      fullPath: '/admin/produtos/$id'
+      preLoaderRoute: typeof AdminProdutosIdRouteImport
+      parentRoute: typeof AdminRoute
     }
   }
 }
 
+interface PublicRouteChildren {
+  PublicCatalogoRoute: typeof PublicCatalogoRoute
+  PublicFavoritosRoute: typeof PublicFavoritosRoute
+  PublicIndexRoute: typeof PublicIndexRoute
+  PublicProdutoSlugRoute: typeof PublicProdutoSlugRoute
+}
+
+const PublicRouteChildren: PublicRouteChildren = {
+  PublicCatalogoRoute: PublicCatalogoRoute,
+  PublicFavoritosRoute: PublicFavoritosRoute,
+  PublicIndexRoute: PublicIndexRoute,
+  PublicProdutoSlugRoute: PublicProdutoSlugRoute,
+}
+
+const PublicRouteWithChildren =
+  PublicRoute._addFileChildren(PublicRouteChildren)
+
+interface AdminRouteChildren {
+  AdminBannersRoute: typeof AdminBannersRoute
+  AdminCadastroRoute: typeof AdminCadastroRoute
+  AdminCategoriasRoute: typeof AdminCategoriasRoute
+  AdminConfiguracoesRoute: typeof AdminConfiguracoesRoute
+  AdminMarcasRoute: typeof AdminMarcasRoute
+  AdminPromocoesRoute: typeof AdminPromocoesRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminProdutosIdRoute: typeof AdminProdutosIdRoute
+  AdminProdutosIndexRoute: typeof AdminProdutosIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminBannersRoute: AdminBannersRoute,
+  AdminCadastroRoute: AdminCadastroRoute,
+  AdminCategoriasRoute: AdminCategoriasRoute,
+  AdminConfiguracoesRoute: AdminConfiguracoesRoute,
+  AdminMarcasRoute: AdminMarcasRoute,
+  AdminPromocoesRoute: AdminPromocoesRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminProdutosIdRoute: AdminProdutosIdRoute,
+  AdminProdutosIndexRoute: AdminProdutosIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  PublicRoute: PublicRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  AdminEntrarRoute: AdminEntrarRoute,
+  AdminNovaSenhaRoute: AdminNovaSenhaRoute,
+  ApiAiStatusRoute: ApiAiStatusRoute,
+  ApiAnalyzeProductRoute: ApiAnalyzeProductRoute,
+  ApiEnhanceProductImageRoute: ApiEnhanceProductImageRoute,
+  ApiGenerateProductDescriptionRoute: ApiGenerateProductDescriptionRoute,
+  ApiTeamRoute: ApiTeamRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
