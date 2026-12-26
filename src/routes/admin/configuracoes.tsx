@@ -28,6 +28,8 @@ import { formatDateTime, instagramHandle, isHexColor, whatsappNumber } from "@/l
 import { downloadBlob } from "@/lib/images";
 import { db, publicUrl } from "@/lib/supabase";
 import type { AdminSettings, Permission, Profile, StoreColors } from "@/lib/types";
+import { brandColors, FIORENZZA_COLORS } from "@/lib/branding";
+import brandAsset from "@/assets/fiorenzza-wordmark.png.asset.json";
 
 export const Route = createFileRoute("/admin/configuracoes")({ component: SettingsPage });
 
@@ -254,13 +256,7 @@ function StoreForm({ settings }: { settings: AdminSettings }) {
   );
 }
 
-const DEFAULT_COLORS: StoreColors = {
-  ivory: "#FAF7F2",
-  beige: "#D8C8B5",
-  gold: "#B89A5E",
-  black: "#221F20",
-  white: "#FFFFFF",
-};
+const DEFAULT_COLORS = FIORENZZA_COLORS;
 const COLOR_LABEL: Record<keyof StoreColors, string> = {
   ivory: "Marfim (fundo)",
   beige: "Bege (linhas)",
@@ -282,7 +278,7 @@ const contrast = (a: string, b: string) => {
 };
 
 function LookForm({ settings }: { settings: AdminSettings }) {
-  const [colors, setColors] = useState<StoreColors>({ ...DEFAULT_COLORS, ...settings.colors });
+  const [colors, setColors] = useState<StoreColors>(brandColors(settings.colors));
   const [logo, setLogo] = useState<File | null>(null);
   const [favicon, setFavicon] = useState<File | null>(null);
   const save = useSave(settings);
@@ -319,8 +315,8 @@ function LookForm({ settings }: { settings: AdminSettings }) {
           <div>
             <ImagePicker
               label="Logotipo"
-              hint="PNG com fundo transparente, até 2 MB. Ele aparece sobre fundo claro e escuro. Sem logotipo, usamos o nome da loja."
-              currentUrl={publicUrl("brand-identity", settings.logo_path)}
+              hint="Logo oficial Fiorenzza Beauty. Você pode substituí-la por outra imagem de até 2 MB."
+              currentUrl={publicUrl("brand-identity", settings.logo_path) || brandAsset.url}
               file={logo}
               onPick={setLogo}
               className="h-32 p-4"

@@ -80,9 +80,9 @@ const ITEMS: Item[] = [
 function Nav({ name, onNavigate }: { name: string; onNavigate?: () => void }) {
   const queryClient = useQueryClient();
   const row =
-    "flex h-11 w-full items-center gap-3 border-l-2 border-transparent px-5 text-sm text-ivory/80 hover:bg-sidebar-accent hover:text-ivory focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold";
+    "flex h-11 w-full items-center gap-3 border-l-2 border-transparent px-5 text-sm text-sidebar-foreground hover:bg-sidebar-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
   return (
-    <div className="flex h-full flex-col bg-ink py-6 text-ivory">
+    <div className="flex h-full flex-col bg-sidebar py-6 text-sidebar-foreground">
       <div className="px-5 pb-7">
         <BrandLogo />
       </div>
@@ -94,15 +94,15 @@ function Nav({ name, onNavigate }: { name: string; onNavigate?: () => void }) {
             activeOptions={{ exact: !!exact }}
             onClick={onNavigate}
             className={row}
-            activeProps={{ className: "border-gold! bg-sidebar-accent text-ivory!" }}
+            activeProps={{ className: "border-gold-deep! bg-sidebar-accent text-sidebar-foreground!" }}
           >
-            <Icon className="size-4.5 text-gold" strokeWidth={1.5} /> {label}
+            <Icon className="size-4.5 text-gold-deep" strokeWidth={1.5} /> {label}
           </Link>
         ))}
       </nav>
       <div className="border-t border-sidebar-border pt-3">
         <a href="/" target="_blank" rel="noreferrer" className={row}>
-          <ExternalLink className="size-4.5 text-gold" strokeWidth={1.5} /> Visualizar catálogo
+          <ExternalLink className="size-4.5 text-gold-deep" strokeWidth={1.5} /> Visualizar catálogo
         </a>
         <button
           type="button"
@@ -113,9 +113,9 @@ function Nav({ name, onNavigate }: { name: string; onNavigate?: () => void }) {
               .then(() => queryClient.clear());
           }}
         >
-          <LogOut className="size-4.5 text-gold" strokeWidth={1.5} /> Sair
+          <LogOut className="size-4.5 text-gold-deep" strokeWidth={1.5} /> Sair
         </button>
-        <p className="truncate px-5 pt-3 text-xs text-beige">{name}</p>
+        <p className="truncate px-5 pt-3 text-xs text-sidebar-foreground/80">{name}</p>
       </div>
     </div>
   );
@@ -160,7 +160,7 @@ function AdminLayout() {
         <aside className="fixed inset-y-0 left-0 hidden w-60 lg:block">
           <Nav name={name} />
         </aside>
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 bg-ink px-2 text-ivory lg:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 bg-sidebar px-2 text-sidebar-foreground lg:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger aria-label="Abrir menu" className="grid size-11 place-items-center">
               <Menu className="size-6" strokeWidth={1.5} />
@@ -173,7 +173,7 @@ function AdminLayout() {
               <Nav name={name} onNavigate={() => setOpen(false)} />
             </SheetContent>
           </Sheet>
-          <span className="font-display text-lg">Fiorenzza</span>
+          <BrandLogo className="w-32" />
           <Link
             to="/admin/cadastro"
             aria-label="Cadastrar produto com IA"

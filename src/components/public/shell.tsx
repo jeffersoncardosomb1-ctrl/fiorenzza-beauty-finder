@@ -14,9 +14,11 @@ import type { Shell } from "@/lib/catalog";
 import { useFavorites } from "@/lib/favorites";
 import { instagramHandle, isHexColor, whatsappLink } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { brandColors } from "@/lib/branding";
 
 /** Cores definidas em Configurações. Só hexadecimais válidos chegam ao CSS. */
 function ThemeStyle({ colors }: { colors: Shell["settings"]["colors"] }) {
+  colors = brandColors(colors);
   const map = {
     ivory: "ivory",
     beige: "beige",
@@ -141,7 +143,7 @@ export function PublicShell({ shell, children }: { shell: Shell; children: React
       >
         Ir para o conteúdo
       </a>
-      <header className="sticky top-0 z-30 border-b bg-background">
+      <header className="sticky top-0 z-30 border-b bg-brand">
         <div className="mx-auto flex h-18 max-w-6xl items-center gap-4 px-4 sm:px-6">
           <MobileMenu shell={shell} />
           <Link
