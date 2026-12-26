@@ -19,9 +19,9 @@ O arquivo foi escrito para um banco vazio e deve ser executado uma vez só. Muda
 
 As funções administrativas ficam separadas dos dados pessoais. As mudanças de acesso são verificadas pelo banco e o último administrador ativo não pode ser removido.
 
-### Armazenamento pendente
+### Armazenamento
 
-`product-originals` foi criado como privado, com limite de 15 MB. A configuração do workspace bloqueou a criação de `product-images`, `banners` e `brand-identity` como públicos. Um proprietário ou administrador do workspace precisa permitir buckets públicos em **Settings → Data**; depois, solicite novamente a criação dos três buckets. Não foram criados como privados e as políticas existentes não foram alteradas por essa configuração de armazenamento.
+Os quatro espaços estão criados e conferidos: `product-originals` (privado, 15 MB), `product-images` (público, 10 MB), `banners` (público, 10 MB) e `brand-identity` (público, 2 MB). Todos aceitam JPG, PNG e WebP; `brand-identity` aceita também arquivos de ícone. As políticas de acesso existentes não foram alteradas.
 
 ## 3. Inteligência artificial
 
