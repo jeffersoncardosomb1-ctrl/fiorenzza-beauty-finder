@@ -62,19 +62,6 @@ function Login() {
 
   return (
     <AuthPage title="Entrar no painel">
-      <details className="mt-6 border p-4 text-sm">
-        <summary className="cursor-pointer font-medium">Primeiro acesso do proprietário</summary>
-        <div className="mt-3 space-y-3 text-muted-foreground">
-          <p>O cadastro público está bloqueado. Crie sua conta somente na área segura do Lovable Cloud.</p>
-          <ol className="list-decimal space-y-2 pl-5">
-            <li>No editor, abra Mais → Usuários → Adicionar usuário.</li>
-            <li>Escolha Criar novo usuário e use o e-mail jeffersoncardosomb@gmail.com. Defina uma senha forte de pelo menos 10 caracteres.</li>
-            <li>Volte a esta tela e entre com o e-mail e a senha que você criou.</li>
-          </ol>
-          <p>A primeira conta confirmada desse e-mail recebe acesso administrativo uma única vez. Outras contas não são liberadas automaticamente.</p>
-          <p>Não compartilhe sua senha no chat. Nenhum comando de promoção é necessário.</p>
-        </div>
-      </details>
       <form onSubmit={(e) => void submit(e)} className="mt-8 space-y-5">
         {error && <Notice tone="error">{error}</Notice>}
         <div className="space-y-2">
