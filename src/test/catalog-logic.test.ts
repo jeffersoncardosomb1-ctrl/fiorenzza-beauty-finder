@@ -115,6 +115,21 @@ describe("formatos brasileiros", () => {
     const url = new URL(whatsappLink(settings, { name: "A & B", url: "https://x.com/p" })!);
     expect(url.searchParams.get("text")).toBe("Sobre A & B.\nhttps://x.com/p");
   });
+  it("sempre identifica o produto na mensagem, com o tamanho", () => {
+    const text = (whatsapp_message: string, name: string) =>
+      new URL(
+        whatsappLink({ whatsapp: "11987654321", whatsapp_message } as StoreSettings, {
+          name,
+          size: "100 ml",
+          url: "https://x.com/p",
+        })!,
+      ).searchParams.get("text");
+    expect(text("Quero [nome]: [link do produto]", "Água")).toBe(
+      "Quero Água (100 ml): https://x.com/p",
+    );
+    expect(text("Olá!", "Água 100ml")).toBe("Olá!\nÁgua 100ml\nhttps://x.com/p");
+    expect(text("", "Água")).toBe("Água (100 ml)\nhttps://x.com/p");
+  });
 });
 
 describe("filtros da URL", () => {

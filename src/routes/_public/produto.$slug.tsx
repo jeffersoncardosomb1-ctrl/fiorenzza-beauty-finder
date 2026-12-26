@@ -234,7 +234,7 @@ function ProductPage() {
   if (!shell) return null;
 
   const size = formatSize(product.size_value, product.size_unit);
-  const whatsapp = whatsappLink(shell.settings, { name: product.name, url });
+  const whatsapp = whatsappLink(shell.settings, { name: product.name, size, url });
   const specs: [string, string][] = [
     ...(size ? [["Conteúdo", size] as [string, string]] : []),
     ...(product.audience ? [["Público", product.audience] as [string, string]] : []),
@@ -273,7 +273,7 @@ function ProductPage() {
       rel="noreferrer"
       className={cn(linkButton, "h-13 w-full text-base")}
     >
-      <WhatsAppIcon className="size-5" /> Consultar pelo WhatsApp
+      <WhatsAppIcon className="size-5" /> Tenho interesse
     </a>
   );
 

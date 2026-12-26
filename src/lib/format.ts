@@ -82,16 +82,27 @@ export function whatsappNumber(raw: string | null) {
   return digits.length >= 12 && digits.length <= 15 ? digits : null;
 }
 
-export function whatsappLink(
-  settings: StoreSettings,
-  product?: { name: string; url: string },
-): string | null {
+type MessageProduct = { name: string; size?: string | null; url: string };
+
+/** A loja precisa saber de qual item se trata, mesmo que o texto configurado não tenha os marcadores. */
+function productMessage(template: string, { name, size, url }: MessageProduct) {
+  const compact = (value: string) => value.toLowerCase().replace(/\s/g, "");
+  const label = size && !compact(name).includes(compact(size)) ? `${name} (${size})` : name;
+  const missing = [
+    ...(template.includes("[nome]") ? [] : [label]),
+    ...(template.includes("[link do produto]") ? [] : [url]),
+  ];
+  const text = template
+    .replaceAll("[nome]", () => label)
+    .replaceAll("[link do produto]", () => url);
+  return [text.trim(), ...missing].filter(Boolean).join("\n");
+}
+
+export function whatsappLink(settings: StoreSettings, product?: MessageProduct): string | null {
   const number = whatsappNumber(settings.whatsapp);
   if (!number) return null;
   const text = product
-    ? settings.whatsapp_message
-        .replaceAll("[nome]", product.name)
-        .replaceAll("[link do produto]", product.url)
+    ? productMessage(settings.whatsapp_message, product)
     : `Olá, ${settings.store_name}! Vim pelo catálogo digital.`;
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }

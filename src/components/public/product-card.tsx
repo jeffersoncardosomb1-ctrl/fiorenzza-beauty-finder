@@ -1,10 +1,14 @@
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
 import { Heart, ImageOff } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons";
 import { useFavorites } from "@/lib/favorites";
-import { formatPrice, formatSize } from "@/lib/format";
+import { formatPrice, formatSize, whatsappLink } from "@/lib/format";
+import { getOrigin } from "@/lib/origin";
 import { publicUrl } from "@/lib/supabase";
 import type { CatalogProduct } from "@/lib/types";
 import { cn } from "@/lib/utils";
+
+const layout = getRouteApi("/_public");
 
 export function Price({
   product,
@@ -68,6 +72,14 @@ export function ProductCard({
 }) {
   const image = publicUrl("product-images", product.thumb_path ?? product.image_path);
   const size = formatSize(product.size_value, product.size_unit);
+  const settings = layout.useLoaderData()?.settings;
+  const whatsapp =
+    settings &&
+    whatsappLink(settings, {
+      name: product.name,
+      size,
+      url: `${getOrigin()}/produto/${product.slug}`,
+    });
   const flag = product.sale_price != null ? "Oferta" : product.is_new ? "Lançamento" : null;
   return (
     <article className="group relative flex h-full flex-col">
@@ -131,6 +143,17 @@ export function ProductCard({
           >
             Ver detalhes
           </Link>
+          {whatsapp && (
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Tenho interesse em ${product.name}: falar no WhatsApp`}
+              className="relative z-10 mt-2 inline-flex h-11 w-full items-center justify-center gap-2 bg-ink text-sm font-medium text-ivory transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <WhatsAppIcon className="size-4" /> Tenho interesse
+            </a>
+          )}
         </div>
       </div>
     </article>
